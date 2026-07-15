@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TO-DO Web App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="header">
+      <div>
+        <h1>TO-DO Web App</h1>
+        <p>Plan your day and complete your tasks on time.</p>
+      </div>
+      <button id="clearCompletedBtn" class="secondary-btn">Clear Completed</button>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card"><span>Total</span><strong id="totalCount">0</strong></div>
+      <div class="stat-card"><span>Pending</span><strong id="pendingCount">0</strong></div>
+      <div class="stat-card"><span>Completed</span><strong id="completedCount">0</strong></div>
+      <div class="stat-card"><span>Overdue</span><strong id="overdueCount">0</strong></div>
+    </section>
+
+    <section class="task-form-card">
+      <h2 id="formTitle">Add New Task</h2>
+      <form id="taskForm">
+        <div class="form-grid">
+          <input id="taskTitle" type="text" placeholder="Task title" required />
+          <select id="taskCategory">
+            <option value="Personal">Personal</option>
+            <option value="Work">Work</option>
+            <option value="Study">Study</option>
+            <option value="Shopping">Shopping</option>
+          </select>
+          <input id="taskDate" type="date" />
+          <input id="taskTime" type="time" />
+        </div>
+        <textarea id="taskDescription" placeholder="Description (optional)"></textarea>
+        <div class="form-actions">
+          <button type="submit" class="primary-btn" id="saveBtn">Add Task</button>
+          <button type="button" class="secondary-btn hidden" id="cancelEditBtn">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="Search tasks..." />
+      <select id="filterStatus">
+        <option value="all">All Tasks</option>
+        <option value="pending">Pending</option>
+        <option value="completed">Completed</option>
+        <option value="today">Today</option>
+        <option value="overdue">Overdue</option>
+      </select>
+      <select id="filterCategory">
+        <option value="all">All Categories</option>
+        <option value="Personal">Personal</option>
+        <option value="Work">Work</option>
+        <option value="Study">Study</option>
+        <option value="Shopping">Shopping</option>
+      </select>
+    </section>
+
+    <section>
+      <div id="emptyState" class="empty-state">No tasks found. Add your first task.</div>
+      <div id="taskList" class="task-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
